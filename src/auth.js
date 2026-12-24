@@ -91,6 +91,12 @@ export function auth(api, db, config, limited, sms = verifyService) {
     reply(res, data, 'Administrator signed in');
   });
   api.post('/otp/request', limited, guest, async (req, res) => {
+    check(
+      config.mode !== 'disabled',
+      503,
+      'OTP_UNAVAILABLE',
+      'Mobile verification is temporarily unavailable. Please try again later.',
+    );
     const x = request.parse(req.body);
     if (x.unit_id) await usable(db, x.unit_id);
     // Reserve the send before contacting the provider. Shared by all server instances.
@@ -136,6 +142,12 @@ export function auth(api, db, config, limited, sms = verifyService) {
     );
   });
   api.post('/otp/verify', guest, limited, async (req, res) => {
+    check(
+      config.mode !== 'disabled',
+      503,
+      'OTP_UNAVAILABLE',
+      'Mobile verification is temporarily unavailable. Please try again later.',
+    );
     const { challenge_id, code } = verify.parse(req.body);
     // Increment attempts outside the verification transaction, even on failure.
     const args = [challenge_id, req.hash];

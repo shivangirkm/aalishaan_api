@@ -18,10 +18,10 @@ export function settings(e = process.env) {
     host: live ? '0.0.0.0' : '127.0.0.1',
     ca: e.PG_CA_FILE,
   };
-  if (live && (!config.url || config.mode !== 'twilio'))
-    throw Error('Production requires DATABASE_URL and OTP_MODE=twilio');
+  if (live && (!config.url || !['twilio', 'disabled'].includes(config.mode)))
+    throw Error('Production requires DATABASE_URL and OTP_MODE=twilio or disabled');
   if (
-    !['demo', 'twilio'].includes(config.mode) ||
+    !['demo', 'twilio', 'disabled'].includes(config.mode) ||
     (config.mode === 'twilio' &&
       (!config.auth ||
         !/^AC[0-9a-f]{32}$/i.test(config.sid) ||
