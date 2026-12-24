@@ -1,0 +1,1473 @@
+{
+  "info": {
+    "name": "Aalishaan Ghar local practice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:4100/api/v1"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "code",
+      "value": ""
+    },
+    {
+      "key": "guest",
+      "value": ""
+    },
+    {
+      "key": "challenge",
+      "value": ""
+    },
+    {
+      "key": "buyer",
+      "value": ""
+    },
+    {
+      "key": "enquiry",
+      "value": ""
+    },
+    {
+      "key": "admin",
+      "value": ""
+    },
+    {
+      "key": "city",
+      "value": ""
+    },
+    {
+      "key": "area",
+      "value": ""
+    },
+    {
+      "key": "project",
+      "value": ""
+    },
+    {
+      "key": "unit",
+      "value": ""
+    },
+    {
+      "key": "emptyArea",
+      "value": ""
+    },
+    {
+      "key": "emptyCity",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1  •  Explore",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/health",
+            "description": "Start here. A ready value of true means the database responded.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Brand, contact & filters",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/config",
+            "description": "",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Find cities",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/cities?q=zir",
+            "description": "Change zir to Mohali, or leave q empty to load all cities.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Areas in Zirakpur",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/cities/1/areas",
+            "description": "",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Featured projects",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/projects?city_id=1&featured=true",
+            "description": "",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search & filter",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/projects?city_id=1&area_id=1&category=apartment&bhk=3&max_price=10000000&sort=price_asc&page=1&limit=10",
+            "description": "Prices are rupees. Filters apply to the public starting price.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Project and layouts",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/projects/1",
+            "description": "Unit labels, photos, videos and plans are public. Exact prices and stock are private.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Shop floors and units",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/projects/2",
+            "description": "",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Plot sizes",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/projects/3",
+            "description": "",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Industrial land",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/projects/4",
+            "description": "",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2  •  Buyer journey",
+      "item": [
+        {
+          "name": "Start as guest",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/sessions/guest",
+            "description": "The guest token is kept in this page for the next requests.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"guest\",pm.response.json().data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save a home",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/saved/1",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{guest}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest favourites",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/saved",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{guest}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request OTP",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/otp/request",
+            "description": "Fictional data only. Wait 60 seconds before resending. For sign-in without a project omit unit_id.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{guest}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Buyer\",\n  \"city\": \"Mohali\",\n  \"mobile\": \"9000000000\",\n  \"consent\": true,\n  \"unit_id\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"challenge\",pm.response.json().data.challenge_id);",
+                  "if(pm.response.json().data?.demo_code) pm.collectionVariables.set(\"code\",pm.response.json().data.demo_code);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/otp/verify",
+            "description": "The demo code and challenge are filled automatically. Verification replaces the guest token.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{guest}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challenge_id\": \"{{challenge}}\",\n  \"code\": \"{{code}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+                  "if(pm.response.code === 200) pm.collectionVariables.set(\"buyer\",pm.response.json().data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My profile",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/me",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyer}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unlock price & stock",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/units/1/details",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyer}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Saved after verification",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/saved",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyer}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove favourite",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/saved/1",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyer}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request callback",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/enquiries",
+            "description": "An existing open callback returns 409. Use My enquiries to find it.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyer}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unit_id\": 1,\n  \"message\": \"Can I visit on Saturday?\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"enquiry\",pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My enquiries",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/enquiries",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyer}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3  •  Learn from errors",
+      "item": [
+        {
+          "name": "Missing session",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/units/1/details",
+            "description": "Expected 401. Try the verified request in Buyer journey.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid page number",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/projects?page=0",
+            "description": "Read error.fields.page and change 0 to 1.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buyer cannot edit",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/users",
+            "description": "A buyer token cannot read other users.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyer}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unknown property",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/projects/999999",
+            "description": "",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4  •  Admin",
+      "item": [
+        {
+          "name": "Admin sign-in",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/login",
+            "description": "Use the private password from npm run admin. The app must never ship with this password.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@aalishaan.test\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+                  "if(pm.response.code === 200) pm.collectionVariables.set(\"admin\",pm.response.json().data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/dashboard",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View projects",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/projects",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View leads",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/leads",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View enquiries",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/enquiries",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View users",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/users",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Load a project for editing",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/projects/1",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update callback status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base}}/admin/enquiries/{{enquiry}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"closed\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update lead status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base}}/admin/leads/1",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"contacted\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update business contacts",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/admin/config",
+            "description": "Replace nulls with your actual details before sending. Sending null clears a contact.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand\": \"Aalishaan Ghar\",\n  \"phone\": null,\n  \"instagram\": null,\n  \"facebook\": null\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5  •  Edit catalogue",
+      "item": [
+        {
+          "name": "Create city",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/cities",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Practice City\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"city\",pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rename city",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/admin/cities/{{city}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sample City\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create area",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/areas",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city_id\": \"{{city}}\",\n  \"name\": \"Central\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"area\",pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit area",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/admin/areas/{{area}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city_id\": \"{{city}}\",\n  \"name\": \"Central Park\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/projects",
+            "description": "Published projects appear once an active option is added.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area_id\": \"{{area}}\",\n  \"name\": \"Garden Residences\",\n  \"category\": \"apartment\",\n  \"stage\": \"New launch\",\n  \"description\": \"Practice project\",\n  \"featured\": true,\n  \"published\": true,\n  \"start_price\": 8500000,\n  \"amenities\": [\n    \"Pool\",\n    \"Gym\"\n  ],\n  \"perks\": [\n    \"Covered parking\"\n  ],\n  \"photos\": [\n    \"/media/p0.jpg\",\n    \"/media/home1.jpg\"\n  ],\n  \"videos\": [\n    \"/media/tour0.mp4\"\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"project\",pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add apartment",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/projects/{{project}}/units",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"3 BHK\",\n  \"bhk\": 3,\n  \"size_value\": 1720,\n  \"size_unit\": \"sq ft\",\n  \"plan_url\": \"/media/plan-0-1-0.svg\",\n  \"price\": 8500000,\n  \"available\": 7,\n  \"active\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"unit\",pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit project",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/admin/projects/{{project}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area_id\": \"{{area}}\",\n  \"name\": \"Garden Residences Phase 2\",\n  \"category\": \"apartment\",\n  \"stage\": \"New launch\",\n  \"description\": \"Practice project\",\n  \"featured\": true,\n  \"published\": true,\n  \"start_price\": 8500000,\n  \"amenities\": [\n    \"Pool\",\n    \"Gym\"\n  ],\n  \"perks\": [\n    \"Covered parking\"\n  ],\n  \"photos\": [\n    \"/media/p0.jpg\",\n    \"/media/home1.jpg\"\n  ],\n  \"videos\": [\n    \"/media/tour0.mp4\"\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change available units",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/admin/units/{{unit}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"3 BHK\",\n  \"bhk\": 3,\n  \"size_value\": 1720,\n  \"size_unit\": \"sq ft\",\n  \"plan_url\": \"/media/plan-0-1-0.svg\",\n  \"price\": 8500000,\n  \"available\": 6,\n  \"active\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive unit",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/admin/units/{{unit}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive project",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/admin/projects/{{project}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create empty area",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/areas",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city_id\": \"{{city}}\",\n  \"name\": \"Empty block\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"emptyArea\",pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete empty area",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/admin/areas/{{emptyArea}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create empty city",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/cities",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Empty City\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(201));",
+                  "if(pm.response.code === 201) pm.collectionVariables.set(\"emptyCity\",pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete empty city",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/admin/cities/{{emptyCity}}",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buyer logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/logout",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{buyer}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/logout",
+            "description": "",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

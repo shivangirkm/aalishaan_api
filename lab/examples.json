@@ -1,0 +1,666 @@
+[
+  {
+    "section": "1  •  Explore",
+    "name": "Health check",
+    "method": "GET",
+    "path": "health",
+    "auth": "",
+    "body": "",
+    "save": "",
+    "status": 200,
+    "tip": "Start here. A ready value of true means the database responded."
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Brand, contact & filters",
+    "method": "GET",
+    "path": "config",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Find cities",
+    "method": "GET",
+    "path": "cities?q=zir",
+    "auth": "",
+    "body": "",
+    "save": "",
+    "status": 200,
+    "tip": "Change zir to Mohali, or leave q empty to load all cities."
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Areas in Zirakpur",
+    "method": "GET",
+    "path": "cities/1/areas",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Featured projects",
+    "method": "GET",
+    "path": "projects?city_id=1&featured=true",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Search & filter",
+    "method": "GET",
+    "path": "projects?city_id=1&area_id=1&category=apartment&bhk=3&max_price=10000000&sort=price_asc&page=1&limit=10",
+    "auth": "",
+    "body": "",
+    "save": "",
+    "status": 200,
+    "tip": "Prices are rupees. Filters apply to the public starting price."
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Project and layouts",
+    "method": "GET",
+    "path": "projects/1",
+    "auth": "",
+    "body": "",
+    "save": "",
+    "status": 200,
+    "tip": "Unit labels, photos, videos and plans are public. Exact prices and stock are private."
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Shop floors and units",
+    "method": "GET",
+    "path": "projects/2",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Plot sizes",
+    "method": "GET",
+    "path": "projects/3",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "1  •  Explore",
+    "name": "Industrial land",
+    "method": "GET",
+    "path": "projects/4",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Start as guest",
+    "method": "POST",
+    "path": "sessions/guest",
+    "auth": "",
+    "body": {},
+    "save": "guest",
+    "status": 201,
+    "tip": "The guest token is kept in this page for the next requests."
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Save a home",
+    "method": "PUT",
+    "path": "saved/1",
+    "auth": "guest",
+    "body": {},
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Guest favourites",
+    "method": "GET",
+    "path": "saved",
+    "auth": "guest",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Request OTP",
+    "method": "POST",
+    "path": "otp/request",
+    "auth": "guest",
+    "body": {
+      "name": "Demo Buyer",
+      "city": "Mohali",
+      "mobile": "9000000000",
+      "consent": true,
+      "unit_id": 1
+    },
+    "save": "challenge",
+    "status": 201,
+    "tip": "Fictional data only. Wait 60 seconds before resending. For sign-in without a project omit unit_id."
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Verify OTP",
+    "method": "POST",
+    "path": "otp/verify",
+    "auth": "guest",
+    "body": {
+      "challenge_id": "{{challenge}}",
+      "code": "{{code}}"
+    },
+    "save": "buyer",
+    "status": 200,
+    "tip": "The demo code and challenge are filled automatically. Verification replaces the guest token."
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "My profile",
+    "method": "GET",
+    "path": "me",
+    "auth": "buyer",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Unlock price & stock",
+    "method": "GET",
+    "path": "units/1/details",
+    "auth": "buyer",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Saved after verification",
+    "method": "GET",
+    "path": "saved",
+    "auth": "buyer",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Remove favourite",
+    "method": "DELETE",
+    "path": "saved/1",
+    "auth": "buyer",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "Request callback",
+    "method": "POST",
+    "path": "enquiries",
+    "auth": "buyer",
+    "body": {
+      "unit_id": 1,
+      "message": "Can I visit on Saturday?"
+    },
+    "save": "enquiry",
+    "status": 201,
+    "tip": "An existing open callback returns 409. Use My enquiries to find it."
+  },
+  {
+    "section": "2  •  Buyer journey",
+    "name": "My enquiries",
+    "method": "GET",
+    "path": "enquiries",
+    "auth": "buyer",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "3  •  Learn from errors",
+    "name": "Missing session",
+    "method": "GET",
+    "path": "units/1/details",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 401,
+    "tip": "Expected 401. Try the verified request in Buyer journey."
+  },
+  {
+    "section": "3  •  Learn from errors",
+    "name": "Invalid page number",
+    "method": "GET",
+    "path": "projects?page=0",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 422,
+    "tip": "Read error.fields.page and change 0 to 1."
+  },
+  {
+    "section": "3  •  Learn from errors",
+    "name": "Buyer cannot edit",
+    "method": "GET",
+    "path": "admin/users",
+    "auth": "buyer",
+    "body": null,
+    "save": "",
+    "status": 403,
+    "tip": "A buyer token cannot read other users."
+  },
+  {
+    "section": "3  •  Learn from errors",
+    "name": "Unknown property",
+    "method": "GET",
+    "path": "projects/999999",
+    "auth": "",
+    "body": null,
+    "save": "",
+    "status": 404,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "Admin sign-in",
+    "method": "POST",
+    "path": "admin/login",
+    "auth": "",
+    "body": {
+      "email": "admin@aalishaan.test",
+      "password": "{{password}}"
+    },
+    "save": "admin",
+    "status": 200,
+    "tip": "Use the private password from npm run admin. The app must never ship with this password."
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "View dashboard",
+    "method": "GET",
+    "path": "admin/dashboard",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "View projects",
+    "method": "GET",
+    "path": "admin/projects",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "View leads",
+    "method": "GET",
+    "path": "admin/leads",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "View enquiries",
+    "method": "GET",
+    "path": "admin/enquiries",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "View users",
+    "method": "GET",
+    "path": "admin/users",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "Load a project for editing",
+    "method": "GET",
+    "path": "admin/projects/1",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "Update callback status",
+    "method": "PATCH",
+    "path": "admin/enquiries/{{enquiry}}",
+    "auth": "admin",
+    "body": {
+      "status": "closed"
+    },
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "Update lead status",
+    "method": "PATCH",
+    "path": "admin/leads/1",
+    "auth": "admin",
+    "body": {
+      "status": "contacted"
+    },
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "4  •  Admin",
+    "name": "Update business contacts",
+    "method": "PUT",
+    "path": "admin/config",
+    "auth": "admin",
+    "body": {
+      "brand": "Aalishaan Ghar",
+      "phone": null,
+      "instagram": null,
+      "facebook": null
+    },
+    "save": "",
+    "status": 200,
+    "tip": "Replace nulls with your actual details before sending. Sending null clears a contact."
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Create city",
+    "method": "POST",
+    "path": "admin/cities",
+    "auth": "admin",
+    "body": {
+      "name": "Practice City"
+    },
+    "save": "city",
+    "status": 201,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Rename city",
+    "method": "PUT",
+    "path": "admin/cities/{{city}}",
+    "auth": "admin",
+    "body": {
+      "name": "Sample City"
+    },
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Create area",
+    "method": "POST",
+    "path": "admin/areas",
+    "auth": "admin",
+    "body": {
+      "city_id": "{{city}}",
+      "name": "Central"
+    },
+    "save": "area",
+    "status": 201,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Edit area",
+    "method": "PUT",
+    "path": "admin/areas/{{area}}",
+    "auth": "admin",
+    "body": {
+      "city_id": "{{city}}",
+      "name": "Central Park"
+    },
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Create project",
+    "method": "POST",
+    "path": "admin/projects",
+    "auth": "admin",
+    "body": {
+      "area_id": "{{area}}",
+      "name": "Garden Residences",
+      "category": "apartment",
+      "stage": "New launch",
+      "description": "Practice project",
+      "featured": true,
+      "published": true,
+      "start_price": 8500000,
+      "amenities": [
+        "Pool",
+        "Gym"
+      ],
+      "perks": [
+        "Covered parking"
+      ],
+      "photos": [
+        "/media/p0.jpg",
+        "/media/home1.jpg"
+      ],
+      "videos": [
+        "/media/tour0.mp4"
+      ]
+    },
+    "save": "project",
+    "status": 201,
+    "tip": "Published projects appear once an active option is added."
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Add apartment",
+    "method": "POST",
+    "path": "admin/projects/{{project}}/units",
+    "auth": "admin",
+    "body": {
+      "label": "3 BHK",
+      "bhk": 3,
+      "size_value": 1720,
+      "size_unit": "sq ft",
+      "plan_url": "/media/plan-0-1-0.svg",
+      "price": 8500000,
+      "available": 7,
+      "active": true
+    },
+    "save": "unit",
+    "status": 201,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Edit project",
+    "method": "PUT",
+    "path": "admin/projects/{{project}}",
+    "auth": "admin",
+    "body": {
+      "area_id": "{{area}}",
+      "name": "Garden Residences Phase 2",
+      "category": "apartment",
+      "stage": "New launch",
+      "description": "Practice project",
+      "featured": true,
+      "published": true,
+      "start_price": 8500000,
+      "amenities": [
+        "Pool",
+        "Gym"
+      ],
+      "perks": [
+        "Covered parking"
+      ],
+      "photos": [
+        "/media/p0.jpg",
+        "/media/home1.jpg"
+      ],
+      "videos": [
+        "/media/tour0.mp4"
+      ]
+    },
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Change available units",
+    "method": "PUT",
+    "path": "admin/units/{{unit}}",
+    "auth": "admin",
+    "body": {
+      "label": "3 BHK",
+      "bhk": 3,
+      "size_value": 1720,
+      "size_unit": "sq ft",
+      "plan_url": "/media/plan-0-1-0.svg",
+      "price": 8500000,
+      "available": 6,
+      "active": true
+    },
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Archive unit",
+    "method": "DELETE",
+    "path": "admin/units/{{unit}}",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Archive project",
+    "method": "DELETE",
+    "path": "admin/projects/{{project}}",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Create empty area",
+    "method": "POST",
+    "path": "admin/areas",
+    "auth": "admin",
+    "body": {
+      "city_id": "{{city}}",
+      "name": "Empty block"
+    },
+    "save": "emptyArea",
+    "status": 201,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Delete empty area",
+    "method": "DELETE",
+    "path": "admin/areas/{{emptyArea}}",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Create empty city",
+    "method": "POST",
+    "path": "admin/cities",
+    "auth": "admin",
+    "body": {
+      "name": "Empty City"
+    },
+    "save": "emptyCity",
+    "status": 201,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Delete empty city",
+    "method": "DELETE",
+    "path": "admin/cities/{{emptyCity}}",
+    "auth": "admin",
+    "body": null,
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Buyer logout",
+    "method": "POST",
+    "path": "logout",
+    "auth": "buyer",
+    "body": {},
+    "save": "",
+    "status": 200,
+    "tip": ""
+  },
+  {
+    "section": "5  •  Edit catalogue",
+    "name": "Admin logout",
+    "method": "POST",
+    "path": "logout",
+    "auth": "admin",
+    "body": {},
+    "save": "",
+    "status": 200,
+    "tip": ""
+  }
+]

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aalishaan Ghar · API practice</title>
+    <link rel="stylesheet" href="lab.css" />
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div><b>Aalishaan Ghar</b><span>API practice</span></div>
+      <small>Local demo · No SMS</small>
+    </header>
+    <main>
+      <h1>Follow a request from app to database.</h1>
+      <p>
+        Work down the examples in order. Edit a field, send the request and compare the JSON.
+        Changes are saved in your local database.
+      </p>
+      <section>
+        <aside>
+          <label for="group">Lesson</label
+          ><select id="group"></select>
+          <div id="links"></div>
+        </aside>
+        <article>
+          <div id="method"></div>
+          <h2 id="title">Loading…</h2>
+          <p id="tip"></p>
+          <label for="path">Path after /api/v1/</label><input id="path" spellcheck="false" />
+          <label id="secret"
+            >Admin password<input type="password" id="pw" autocomplete="off"
+          /></label>
+          <label id="input"
+            >JSON body<textarea rows="7" spellcheck="false" id="body"></textarea>
+          </label>
+          <div class="actions">
+            <button id="run">Send request →</button><button id="next">Next example</button>
+          </div>
+          <h3 id="result" aria-live="polite">Response</h3>
+          <pre id="json">Your JSON will appear here.</pre>
+          <p>
+            Session tokens are hidden in this view. Use fictional contact details. Reloading clears
+            this page’s session variables.
+          </p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
